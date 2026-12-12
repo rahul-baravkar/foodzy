@@ -77,7 +77,23 @@ const removeItems = async (req , res) => {
         
     }
 
-
 }
 
-export { addFood  , foodList , removeItems}
+
+const updateItems = async (req, res) => {
+  try {
+    const { id, name, category, price } = req.body;
+
+    await foodModel.findByIdAndUpdate(id, {
+      name,
+      category,
+      price,
+    });
+
+    res.json({ success: true, message: "Food Updated Successfully" });
+  } catch (error) {
+    console.log(error);
+    res.json({ success: false, message: "Error" });
+  }
+};
+export { addFood  , foodList , removeItems , updateItems}

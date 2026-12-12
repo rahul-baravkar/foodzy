@@ -1,7 +1,7 @@
 
 import express from "express";
 import multer from "multer";
-import { addFood, foodList, removeItems } from "../controllers/foodController.js";
+import { addFood, foodList, removeItems, updateItems } from "../controllers/foodController.js";
 
 const foodRouter = express.Router();
 
@@ -11,7 +11,7 @@ const storage = multer.diskStorage({
         cb(null, "uploads/");
     },
     filename: (req, file, cb) => {
-        cb(null, Date.now() + "-" + file.originalname);
+        cb(null, file.originalname);
     }
 });
 
@@ -27,6 +27,9 @@ foodRouter.get("/list" , foodList )
 
 // remove item route
 foodRouter.post("/remove" , removeItems)
+
+// Edit item route
+foodRouter.post("/update" , updateItems)
 
 
 export default foodRouter;

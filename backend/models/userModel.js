@@ -12,3 +12,5 @@ const userSchema = new mongoose.Schema({
 const userModel = mongoose.models.user || mongoose.model("user" , userSchema)
 
 export default userModel
+
+// i can export directy 

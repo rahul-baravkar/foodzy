@@ -4,6 +4,7 @@ import { assets } from '../../assets/assets'
 import React, { useEffect, useState } from 'react'
 import { toast } from "react-toastify";
 
+
 const Add = () => {
 
     const url = "http://localhost:4000";
@@ -121,14 +122,14 @@ const Add = () => {
                         onChange={onChangeHandler}
                         className="mt-1 py-2 px-4 w-48 border border-gray-300 rounded-md outline-none focus:border-black appearance-none"
                     >
-                        <option value="Salad">Salad</option>
-                        <option value="Rolls">Rolls</option>
-                        <option value="Deserts">Deserts</option>
-                        <option value="Sandwich">Sandwich</option>
-                        <option value="Cake">Cake</option>
-                        <option value="Pure Veg">Pure Veg</option>
-                        <option value="Pasta">Pasta</option>
-                        <option value="Noodles">Noodles</option>
+                        <option value="Salad">Leafy</option>
+                        <option value="Rolls">Root</option>
+                        <option value="Deserts">Fruits</option>
+                        <option value="Sandwich">Seeds & Pods</option>
+                        <option value="Cake">Bulb</option>
+                        <option value="Pure Veg">Flower</option>
+                        <option value="Pasta">Grains</option>
+                        <option value="Noodles">Others</option>
                     </select>
                 </div>
 

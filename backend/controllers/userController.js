@@ -7,6 +7,7 @@ import jwt from "jsonwebtoken";
 // Generate Token
 const createToken = (id) => {
 
+    // eslint-disable-next-line no-undef
     return jwt.sign({id}, process.env.JWT_SECRET)
 }
 
@@ -69,7 +70,7 @@ const registerUser = async (req, res) => {
             return res.json({ success: false, message: "Please enter a valid email" })
         }
         // CHECK VALID PASSWORD
-        if (password < 8) {
+        if (password.length < 8) {
             return res.json({ success: false, message: "Please enter a strong password" })
         }
 
@@ -88,9 +89,10 @@ const registerUser = async (req, res) => {
         })
 
         const user = await newUser.save()
-        const Token = createToken(user._id)
+        const token = createToken(user._id)
+       
         
-        res.json({ success: true, Token })
+        res.json({ success: true, token })
 
     } catch (error) {
         console.log(error)

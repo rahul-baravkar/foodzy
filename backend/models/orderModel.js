@@ -7,7 +7,7 @@ const orderSchema = new mongoose.Schema({
     amount:{type:Number , requried:true},
     address:{type:Object , requried:true},
     status:{type:String , default:"Food Processing"},
-    date:{type:Date , default:Date.now()},
+    date: { type: Date, default: Date.now },
     payment:{type:Boolean , default:false}
 
 
